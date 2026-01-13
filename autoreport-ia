@@ -1,0 +1,31 @@
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
+
+st.set_page_config(page_title="AutoReport IA")
+
+st.title("AutoReport IA")
+
+file = st.file_uploader("Sube tu archivo CSV", type=["csv"])
+
+if file:
+    df = pd.read_csv(file)
+
+    total = df["precio"].sum()
+    resumen = df.groupby("producto")["precio"].sum()
+
+    st.subheader(f"Total vendido: ${total}")
+    st.write("Producto más vendido:", resumen.idxmax())
+    st.write("Producto menos vendido:", resumen.idxmin())
+
+    fig, ax = plt.subplots()
+    resumen.plot(kind="bar", ax=ax)
+    st.pyplot(fig)
+
+    st.subheader("Análisis IA")
+    st.write(
+        f"El producto con mayor ingreso fue {resumen.idxmax()}, "
+        f"mientras que {resumen.idxmin()} tuvo menor desempeño. "
+        "Se recomienda reforzar inventario del más vendido."
+    )
+
